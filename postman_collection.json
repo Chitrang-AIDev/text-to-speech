@@ -1,0 +1,76 @@
+﻿{
+  "info": {
+    "name": "Text-to-Speech Full-Stack API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "2. Get Languages & Voices",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/voices" }
+    },
+    {
+      "name": "3. Register User",
+      "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.token) pm.collectionVariables.set('token', d.token);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"student01\",\"password\":\"password123\"}" },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "4. Generate Speech (English)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"text\":\"Welcome to our Text-to-Speech app.\",\"language\":\"en-US\",\"voice\":\"en-US-JennyNeural\",\"rate\":\"+0%\",\"pitch\":\"+0Hz\"}" },
+        "url": "{{baseUrl}}/api/tts"
+      }
+    },
+    {
+      "name": "5. AI Text Enhancement",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"text\":\"i want to test grammar enhancement\",\"mode\":\"grammar\"}" },
+        "url": "{{baseUrl}}/api/enhance-text"
+      }
+    },
+    {
+      "name": "6. Get Speech History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/history"
+      }
+    },
+    {
+      "name": "7. Get Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/analytics"
+      }
+    },
+    {
+      "name": "8. Error Test - Empty Text (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"text\":\"   \",\"language\":\"en-US\",\"voice\":\"en-US-JennyNeural\"}" },
+        "url": "{{baseUrl}}/api/tts"
+      }
+    }
+  ]
+}

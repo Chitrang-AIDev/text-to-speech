@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+*.pyc
+backend/generated_audio/*.mp3
+frontend/node_modules/
+frontend/dist/
+backend/tts_app.db
